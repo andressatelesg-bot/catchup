@@ -404,7 +404,7 @@ body{font-family:"Outfit",sans-serif;color:var(--ink);font-size:15px;line-height
         <button class="icon-btn" onclick="goSub('sub-config')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
-        <span class="app-logo">catchup</span><span id="app-version" style="font-size:9px;font-weight:500;color:rgba(255,255,255,.35);margin-left:4px;letter-spacing:.05em">v70</span>
+        <span class="app-logo">catchup</span><span id="app-version" style="font-size:9px;font-weight:500;color:rgba(255,255,255,.35);margin-left:4px;letter-spacing:.05em">v71</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px">
         <div class="month-nav">
@@ -2971,7 +2971,7 @@ function importarComprovante(input){
   };
   reader.readAsDataURL(file);
 }
-const APP_VERSION = "v70";
+const APP_VERSION = "v71";
 
 function checkAppVersion(){
   showToast('Salvando dados…');
@@ -6019,46 +6019,150 @@ function pedroGoTo(tipo,id,banco){
 }
 
 // ── EXPORTAR PDF PEDRO ──
-function exportPedroPDF(){
-  var cartTodos=cCartTodos();
-  var morPed=cMor().ped;
-  var rmPed=cRMPedro();
-  var indTotal=cartTodos.ind||0;
-  var divTotal=(cartTodos.div||0)/2;
-  var total=morPed+divTotal+indTotal+rmPed;
-  var mes=MNS[S.month.m-1]+' '+S.month.y;
-  var html='<html><head><meta charset="utf-8"><style>'+
-    'body{font-family:sans-serif;padding:32px;color:#111;max-width:600px;margin:0 auto}'+
-    'h1{font-size:22px;font-weight:800;margin-bottom:4px}'+
-    '.sub{color:#888;font-size:13px;margin-bottom:24px}'+
-    '.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}'+
-    '.label{color:#555}.value{font-weight:600}'+
-    '.total{display:flex;justify-content:space-between;padding:16px 0;margin-top:8px}'+
-    '.total .label{font-size:16px;font-weight:700}.total .value{font-size:18px;font-weight:800}'+
-    '</style></head><body>'+
-    '<h1>Catchup — Pedro</h1>'+
-    '<div class="sub">Relatório de gastos: '+mes+'</div>';
-  // Moradia
-  if(morPed>0)html+='<div class="row"><span class="label">Moradia (÷2)</span><span class="value">'+fmt(morPed)+'</span></div>';
-  // Cartão dividido
-  if(divTotal>0)html+='<div class="row"><span class="label">Cartões (÷2)</span><span class="value">'+fmt(divTotal)+'</span></div>';
-  // Cartão individual Pedro
-  if(indTotal>0)html+='<div class="row"><span class="label">Cartão individual</span><span class="value">'+fmt(indTotal)+'</span></div>';
-  // Reservas do mês
-  if(rmPed>0)html+='<div class="row"><span class="label">Reservas do mês</span><span class="value">'+fmt(rmPed)+'</span></div>';
-  // Itens individuais
-  var itens=[];
+// ── RELATÓRIO DO PEDRO ──
+// montarRelatorioPedro(): só calcula (sem tela) — cada linha traz o valor total do item
+// e a parte do Pedro, e a soma de tudo fecha exatamente com o "Total do Pedro" da tela.
+function montarRelatorioPedro(){
+  var semParc=function(p){return !p||p==='-'||p==='undefined';};
+  var parcTexto=function(p){
+    if(semParc(p))return '';
+    var m=String(p).match(/^(\d+)x(\d+)$/);
+    return m?('parcela '+m[1]+' de '+m[2]):String(p);
+  };
+  var detalhe=function(partes){return partes.filter(function(x){return x;}).join(' · ');};
+  var porValorDesc=function(a,b){return b.pedro-a.pedro;};
+  var soma=function(arr){return arr.reduce(function(a,i){return a+i.pedro;},0);};
+
+  // Moradia: o que está marcado ÷ Pedro (a conta é dividida, ele paga metade)
+  var moradia=(S.moradia||[]).filter(function(i){return i.pedro;}).map(function(i){
+    return {nome:i.nome,detalhe:'',regra:'metade',total:i.valor,pedro:i.valor/2};
+  }).sort(porValorDesc);
+
+  // Cartões: por cartão, os itens ÷ Pedro (metade) e os "Pedro paga" (integral)
+  var cartoes=[];
   todosCartoes().forEach(function(c){
-    (S.cartao[c.key]||[]).filter(function(i){return i.div==='pedro_ind';}).forEach(function(i){itens.push({nome:i.item,val:i.valor,origem:c.nome});});
+    var itens=[];
+    (S.cartao[c.key]||[]).forEach(function(i){
+      var det=detalhe([i.cat,parcTexto(i.parc)]);
+      if(i.div==='pedro_div')itens.push({nome:i.item,detalhe:det,regra:'metade',total:i.valor,pedro:i.valor/2});
+      else if(i.div==='pedro_ind')itens.push({nome:i.item,detalhe:det,regra:'integral',total:i.valor,pedro:i.valor});
+    });
+    if(itens.length){itens.sort(porValorDesc);cartoes.push({nome:c.nome,itens:itens,subtotal:soma(itens)});}
   });
-  if(itens.length){
-    html+='<div style="margin-top:16px;font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em">Itens individuais do Pedro</div>';
-    itens.forEach(function(it){html+='<div class="row" style="font-size:14px"><span class="label">'+it.nome+' ('+it.origem+')</span><span class="value">'+fmt(it.val)+'</span></div>';});
-  }
-  html+='<div class="total"><span class="label">Total Pedro — '+mes+'</span><span class="value">'+fmt(total)+'</span></div>';
-  html+='</body></html>';
+
+  // Reservas do mês: aportes que têm parte do Pedro
+  var reservas=[];
+  (S.reservasmes||[]).forEach(function(i){
+    var cx=(S.reservas||[]).find(function(x){return x.id===i.caixinhaId;});
+    var det=detalhe([cx?('caixinha '+cx.nome):'',i.cat,parcTexto(i.parc)]);
+    if(i.div==='pedro_div')reservas.push({nome:i.nome,detalhe:det,regra:'metade',total:i.valor,pedro:i.valor/2});
+    else if(i.div==='pedro_ind')reservas.push({nome:i.nome,detalhe:det,regra:'integral',total:i.valor,pedro:i.valor});
+  });
+  reservas.sort(porValorDesc);
+
+  var somaCart=function(regra){
+    return cartoes.reduce(function(a,c){return a+soma(c.itens.filter(function(i){return i.regra===regra;}));},0);
+  };
+  var grupos={
+    moradia:soma(moradia),
+    cartaoMetade:somaCart('metade'),
+    cartaoIntegral:somaCart('integral'),
+    reservas:soma(reservas)
+  };
+  return {
+    mes:MNS[S.month.m-1]+' '+S.month.y,
+    moradia:moradia,cartoes:cartoes,reservas:reservas,grupos:grupos,
+    total:grupos.moradia+grupos.cartaoMetade+grupos.cartaoIntegral+grupos.reservas
+  };
+}
+
+// htmlRelatorioPedro(): transforma o relatório num documento visual pronto pra imprimir/salvar em PDF
+function htmlRelatorioPedro(r){
+  var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+  var COR={moradia:'#C2410C',metade:'#0D9488',integral:'#7C3AED',reservas:'#0284C7'};
+  var pct=function(v){return r.total>0?Math.round(v/r.total*100):0;};
+  var chip=function(regra){
+    return regra==='integral'
+      ?'<span class="chip full">Pedro paga</span>'
+      :'<span class="chip half">÷ 2</span>';
+  };
+  var linhas=function(itens,mostrarChip){
+    return itens.map(function(i){
+      return '<tr><td class="it"><div class="nm">'+esc(i.nome)+'</div>'+(i.detalhe?'<div class="dt">'+esc(i.detalhe)+'</div>':'')+'</td>'+
+        '<td class="num mut">'+fmt(i.total)+'</td>'+
+        '<td class="num strong">'+(mostrarChip?chip(i.regra)+' ':'')+fmt(i.pedro)+'</td></tr>';
+    }).join('');
+  };
+  var tabela=function(titulo,cor,subtotal,itens,mostrarChip,rotuloMeio){
+    return '<section><div class="sec-hd" style="border-color:'+cor+'"><h2 style="color:'+cor+'">'+esc(titulo)+'</h2><div class="sub" style="color:'+cor+'">'+fmt(subtotal)+'</div></div>'+
+      '<table><thead><tr><th>Item</th><th class="num">'+rotuloMeio+'</th><th class="num">Parte do Pedro</th></tr></thead><tbody>'+linhas(itens,mostrarChip)+'</tbody></table></section>';
+  };
+
+  var g=r.grupos;
+  var partes=[
+    {nome:'Moradia',sub:'dividida ÷ 2',v:g.moradia,cor:COR.moradia},
+    {nome:'Cartões ÷ 2',sub:'compras divididas',v:g.cartaoMetade,cor:COR.metade},
+    {nome:'Pedro paga',sub:'compras só dele no cartão',v:g.cartaoIntegral,cor:COR.integral},
+    {nome:'Reservas do mês',sub:'aportes',v:g.reservas,cor:COR.reservas}
+  ];
+  var barra=partes.filter(function(p){return p.v>0;}).map(function(p){return '<div style="width:'+(p.v/r.total*100)+'%;background:'+p.cor+'"></div>';}).join('');
+  var cards=partes.map(function(p){
+    return '<div class="card" style="background:'+p.cor+'14;border:1px solid '+p.cor+'33"><div class="cl" style="color:'+p.cor+'">'+p.nome+'</div><div class="cv">'+fmt(p.v)+'</div><div class="cs">'+p.sub+(p.v>0?' · '+pct(p.v)+'% do total':'')+'</div></div>';
+  }).join('');
+
+  var corpo='';
+  if(r.moradia.length)corpo+=tabela('Moradia — dividida ÷ 2',COR.moradia,g.moradia,r.moradia,false,'Valor da conta');
+  r.cartoes.forEach(function(c){corpo+=tabela('Cartão '+c.nome,COR.metade,c.subtotal,c.itens,true,'Valor da compra');});
+  if(r.reservas.length)corpo+=tabela('Reservas do mês',COR.reservas,g.reservas,r.reservas,true,'Valor do aporte');
+  if(!corpo)corpo='<p class="vazio">Nenhum valor do Pedro em '+esc(r.mes)+'.</p>';
+
+  var css='@page{size:A4;margin:14mm}*{box-sizing:border-box}'+
+    'body{font-family:"Outfit","Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;color:#111110;margin:0;font-size:12.5px;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    '.wrap{max-width:720px;margin:0 auto;padding:22px 20px}'+
+    '.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}'+
+    '.brand{font-weight:800;font-size:17px;letter-spacing:-.4px}.gen{font-size:11px;color:#8A8782}'+
+    '.hero{background:#111110;color:#fff;border-radius:16px;padding:22px 24px}'+
+    '.hero .lbl{font-size:11px;letter-spacing:.09em;text-transform:uppercase;opacity:.65}'+
+    '.hero .val{font-size:38px;font-weight:800;letter-spacing:-1.2px;margin:4px 0 8px}'+
+    '.hero .note{font-size:11.5px;opacity:.72;max-width:640px}'+
+    '.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#EEEDE9;margin:16px 0 12px}'+
+    '.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}'+
+    '.card{border-radius:12px;padding:12px 14px}.cl{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}'+
+    '.cv{font-size:20px;font-weight:800;letter-spacing:-.4px;margin:2px 0}.cs{font-size:11px;color:#6A6864}'+
+    'section{margin-top:22px}.sec-hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid;padding-bottom:6px;page-break-after:avoid}'+
+    'h2{font-size:14px;font-weight:800;margin:0}.sub{font-size:14px;font-weight:800}'+
+    'table{width:100%;border-collapse:collapse;table-layout:fixed}th:nth-child(2),td:nth-child(2){width:24%}th:nth-child(3),td:nth-child(3){width:35%}th{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A8782;text-align:left;padding:8px 0 6px}'+
+    'td{padding:9px 0;border-bottom:1px solid #EEEDE9;vertical-align:middle}tr{page-break-inside:avoid}'+
+    '.num{text-align:right;white-space:nowrap}.mut{color:#6A6864}.strong{font-weight:800}th.num{text-align:right}'+
+    '.it{padding-right:12px}.nm{font-weight:600}.dt{font-size:11px;color:#8A8782;margin-top:1px}'+
+    '.chip{display:inline-block;font-size:10px;font-weight:700;border-radius:99px;padding:2px 8px;margin-right:6px;vertical-align:1px}'+
+    '.half{background:#0D948820;color:#0D9488}.full{background:#7C3AED20;color:#7C3AED}'+
+    '.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:26px;padding:16px 18px;border-radius:14px;background:#F2F1EE;page-break-inside:avoid}'+
+    '.total .l{font-size:14px;font-weight:700}.total .v{font-size:24px;font-weight:800;letter-spacing:-.6px}'+
+    '.legenda{margin-top:16px;font-size:11px;color:#6A6864;line-height:1.55}.vazio{color:#6A6864;margin-top:22px}'+
+    '@media (max-width:520px){.wrap{padding:16px 14px}.chip{display:block;width:max-content;margin:0 0 3px auto}th{font-size:9px}th.num{white-space:normal}.cv{font-size:18px}.total{flex-wrap:wrap;gap:4px 12px}.total .v{font-size:20px;white-space:nowrap}}';
+
+  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<title>Catchup — Pedro — '+esc(r.mes)+'</title><style>'+css+'</style></head><body><div class="wrap">'+
+    '<div class="top"><div class="brand">catchup</div><div class="gen">Gerado em '+new Date().toLocaleDateString('pt-BR')+'</div></div>'+
+    '<div class="hero"><div class="lbl">Parte do Pedro · '+esc(r.mes)+'</div><div class="val">'+fmt(r.total)+'</div>'+
+    '<div class="note">Soma do que o Pedro paga neste mês: metade das contas divididas e o valor inteiro do que é só dele.</div></div>'+
+    (r.total>0?'<div class="bar">'+barra+'</div>':'')+
+    '<div class="cards">'+cards+'</div>'+
+    corpo+
+    '<div class="total"><span class="l">Total do Pedro — '+esc(r.mes)+'</span><span class="v">'+fmt(r.total)+'</span></div>'+
+    '<div class="legenda"><b>Como ler:</b> <b>÷ 2</b> = a conta/compra é dividida e o Pedro paga metade do valor. <b>Pedro paga</b> = o Pedro paga o valor inteiro. “Valor da compra” é o valor total do item; “Parte do Pedro” é o quanto dele.</div>'+
+    '</div></body></html>';
+}
+
+function exportPedroPDF(){
+  var html=htmlRelatorioPedro(montarRelatorioPedro());
   var w=window.open('','_blank');
-  if(w){w.document.write(html);w.document.close();w.print();}
+  if(!w){alert('O navegador bloqueou a janela do PDF. Permita pop-ups para este site e toque em exportar de novo.');return;}
+  w.document.write(html);
+  w.document.close();
+  w.focus();
+  setTimeout(function(){w.print();},400);
 }
 
 function renderPedroHome(){
