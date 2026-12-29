@@ -404,7 +404,7 @@ body{font-family:"Outfit",sans-serif;color:var(--ink);font-size:15px;line-height
         <button class="icon-btn" onclick="goSub('sub-config')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
-        <span class="app-logo">catchup</span><span id="app-version" style="font-size:9px;font-weight:500;color:rgba(255,255,255,.35);margin-left:4px;letter-spacing:.05em">v72</span>
+        <span class="app-logo">catchup</span><span id="app-version" style="font-size:9px;font-weight:500;color:rgba(255,255,255,.35);margin-left:4px;letter-spacing:.05em">v73</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px">
         <div class="month-nav">
@@ -443,6 +443,7 @@ body{font-family:"Outfit",sans-serif;color:var(--ink);font-size:15px;line-height
   <!-- HOME — resumo executivo -->
   <div id="ht-home" class="fade-in">
     <div class="content">
+      <div class="inbox-banner" onclick="abrirInbox()" style="display:none;align-items:center;gap:12px;background:#FEF3C7;color:#78350F;border-radius:var(--r-sm);padding:12px 16px;margin-bottom:14px;cursor:pointer"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
         <div style="font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.2">Home</div>
         <button class="btn-anotacao-mes" onclick="abrirAnotacaoMes()" title="Anotações do mês" style="display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:1.5px solid var(--bg3);background:var(--w);color:var(--ink2);font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;flex-shrink:0">
@@ -602,6 +603,7 @@ body{font-family:"Outfit",sans-serif;color:var(--ink);font-size:15px;line-height
   <!-- SEMANA -->
   <div id="ht-semana" style="display:none" class="fade-in">
     <div class="content">
+      <div class="inbox-banner" onclick="abrirInbox()" style="display:none;align-items:center;gap:12px;background:#FEF3C7;color:#78350F;border-radius:var(--r-sm);padding:12px 16px;margin-bottom:14px;cursor:pointer"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px">
         <button onclick="goPage('home');setNavById('nb-home')" style="display:flex;align-items:center;gap:3px;border:none;background:none;color:var(--ink3);font-size:13px;font-weight:500;cursor:pointer;font-family:'Outfit',sans-serif;padding:0;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Home</button>
         <div style="font-size:20px;font-weight:800;letter-spacing:-.4px;flex:1;text-align:center">Semanal</div>
@@ -943,6 +945,7 @@ body{font-family:"Outfit",sans-serif;color:var(--ink);font-size:15px;line-height
       <div onclick="goSub('sub-config-sem')" style="display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;border-bottom:1px solid var(--line)"><div style="width:36px;height:36px;border-radius:var(--r-sm);background:#F0FDF4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div style="flex:1"><div style="font-size:14px;font-weight:600">Categorias semanais</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">Categorias e subcategorias de lançamentos</div></div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink3)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
       <div onclick="goSub('sub-config-res')" style="display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;border-bottom:1px solid var(--line)"><div style="width:36px;height:36px;border-radius:var(--r-sm);background:#FFFBEB;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div style="flex:1"><div style="font-size:14px;font-weight:600">Categorias de reservas</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">Categorias de entrada e saída das caixinhas</div></div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink3)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
       <div onclick="goSub('sub-config-caixinhas')" style="display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;border-bottom:1px solid var(--line)"><div style="width:36px;height:36px;border-radius:var(--r-sm);background:#FFFBEB;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div><div style="flex:1"><div style="font-size:14px;font-weight:600">Caixinhas</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">Criar, editar e organizar suas caixinhas</div></div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink3)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+      <div onclick="abrirConfigNotif()" style="display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;border-bottom:1px solid var(--line)"><div style="width:36px;height:36px;border-radius:var(--r-sm);background:#F5F3FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px">🔔</div><div style="flex:1"><div style="font-size:14px;font-weight:600">Notificações do Nubank</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">Débitos chegam sozinhos no app</div></div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink3)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
       <div onclick="goSub('sub-config-cartoes')" style="display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer"><div style="width:36px;height:36px;border-radius:var(--r-sm);background:#FDF2F8;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#BE185D" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div style="flex:1"><div style="font-size:14px;font-weight:600">Cartões de crédito</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">Adicionar ou renomear seus cartões</div></div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink3)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
     </div>
   </div>
@@ -1323,6 +1326,45 @@ body{font-family:"Outfit",sans-serif;color:var(--ink);font-size:15px;line-height
 </div></div>
 
 
+<!-- CONFIG: NOTIFICAÇÕES DO NUBANK -->
+<div class="subpage" id="sub-config-notif">
+  <div class="sub-hd"><div class="sub-hd-inner"><button class="back-btn" onclick="goBack()">‹ Voltar</button><span class="sub-title">Notificações do Nubank</span><div style="width:34px"></div></div></div>
+  <div style="padding:14px 16px 90px;font-size:13px;line-height:1.5;color:var(--ink2)">
+    <div style="margin-bottom:14px">Cada débito que o Nubank avisar no celular chega aqui na <b>caixa de entrada</b>. Você só escolhe a categoria. Nada entra nos seus lançamentos sem você confirmar.</div>
+
+    <div class="sec-lbl">Passo 1 — liberar a caixa no Firebase (uma vez)</div>
+    <div class="card" style="margin:0 0 16px;padding:14px 16px">
+      <div style="margin-bottom:8px">No <b>console do Firebase → Firestore Database → Regras</b>, procure a linha <code>match /databases/{database}/documents {</code> e cole o bloco abaixo <b>logo depois dela</b>. Não apague nada do que já existe. Depois toque em <b>Publicar</b>.</div>
+      <pre id="notif-regra" style="white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg2);border-radius:var(--r-sm);padding:10px 12px;font-size:11px;margin:0 0 8px;color:var(--ink)">—</pre>
+      <button onclick="copiarNotif('notif-regra')" style="padding:9px 14px;border-radius:99px;border:none;background:var(--bg2);color:var(--ink);font-family:Outfit,sans-serif;font-size:12px;font-weight:600;cursor:pointer">Copiar regra</button>
+    </div>
+
+    <div class="sec-lbl">Passo 2 — testar o caminho</div>
+    <div class="card" style="margin:0 0 16px;padding:14px 16px">
+      <div style="margin-bottom:10px">Envia uma notificação de teste pelo mesmo caminho que o celular vai usar. Se aparecer “Funcionando ✓”, o lado do app e do Firebase está pronto.</div>
+      <button onclick="testarConexaoNotif()" style="padding:11px 16px;border-radius:var(--r-sm);border:none;background:var(--ink);color:#fff;font-family:Outfit,sans-serif;font-size:14px;font-weight:600;cursor:pointer">Testar conexão</button>
+      <div id="notif-teste-status" style="margin-top:10px;font-size:13px;font-weight:600"></div>
+    </div>
+
+    <div class="sec-lbl">Passo 3 — configurar o celular (MacroDroid)</div>
+    <div class="card" style="margin:0 0 16px;padding:14px 16px">
+      <div style="margin-bottom:8px"><b>Gatilho:</b> “Notificação recebida” → aplicativo <b>Nubank</b>, com o texto contendo <b>R$</b>.<br><b>Ação:</b> “Requisição HTTP”, método <b>POST</b>, tipo de conteúdo <b>text/plain</b>, neste endereço:</div>
+      <pre id="notif-url" style="white-space:pre-wrap;word-break:break-all;background:var(--bg2);border-radius:var(--r-sm);padding:10px 12px;font-size:11px;margin:0 0 8px;color:var(--ink)">—</pre>
+      <button onclick="copiarNotif('notif-url')" style="padding:9px 14px;border-radius:99px;border:none;background:var(--bg2);color:var(--ink);font-family:Outfit,sans-serif;font-size:12px;font-weight:600;cursor:pointer;margin-bottom:12px">Copiar endereço</button>
+      <div style="margin-bottom:6px"><b>Corpo da requisição</b> (duas linhas: o título e o texto da notificação). Use o botão <b>{ }</b> do campo para inserir “título da notificação” e “texto da notificação”:</div>
+      <pre style="white-space:pre-wrap;background:var(--bg2);border-radius:var(--r-sm);padding:10px 12px;font-size:11px;margin:0;color:var(--ink)">{not_title}
+{not_text}</pre>
+      <div style="margin-top:10px;font-size:12px;color:var(--ink3)">O nome exato dessas variáveis pode variar na sua versão do MacroDroid. Se aparecer diferente, apague e insira pelo botão { }. Guarde o endereço acima só para você: ele contém a sua chave.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CAIXA DE ENTRADA (débitos do Nubank) -->
+<div class="overlay" id="sh-inbox"><div class="sheet">
+  <div class="sh-hd" style="display:flex;align-items:center"><div class="sh-handle" style="position:absolute;top:8px;left:50%;transform:translateX(-50%)"></div><div class="sh-title" style="flex:1">Débitos do Nubank</div><button onclick="closeSheet('sh-inbox')" style="border:none;background:var(--bg2);border-radius:50%;width:30px;height:30px;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="fg" style="max-height:70vh;overflow-y:auto"><div id="inbox-lista"></div></div>
+</div></div>
+
 <div class="subpage" id="sub-reserva-det">
   <div class="sub-hd"><div class="sub-hd-inner">
     <button class="back-btn" onclick="goBack()">‹ Voltar</button>
@@ -1625,6 +1667,7 @@ fbAuth.onAuthStateChanged(function(user){
     if(loginScreen) loginScreen.style.display='none';
     // Iniciar sync
     startFirebaseSync();
+    iniciarInbox();
     // Backup automático a cada 5 minutos enquanto o app estiver aberto e logada
     if(_autoBackupTimer) clearInterval(_autoBackupTimer);
     _autoBackupTimer = setInterval(function(){ saveBackup(); }, 5*60*1000);
@@ -1634,6 +1677,7 @@ fbAuth.onAuthStateChanged(function(user){
     showLoginLoading(false);
     // Parar listener
     if(fbUnsub){ fbUnsub(); fbUnsub=null; }
+    pararInbox();
     if(_autoBackupTimer){ clearInterval(_autoBackupTimer); _autoBackupTimer=null; }
   }
 });
@@ -2935,7 +2979,7 @@ function importarComprovante(input){
   };
   reader.readAsDataURL(file);
 }
-const APP_VERSION = "v72";
+const APP_VERSION = "v73";
 
 function checkAppVersion(){
   showToast('Salvando dados…');
@@ -3175,6 +3219,7 @@ function renderTab(tab){
 function renderAll(){
   updateMlbl();
   renderTab(curHT);
+  if(typeof renderInboxBanner==='function')renderInboxBanner();
 }
 
 // ── MES HOME ──
@@ -6195,6 +6240,224 @@ function renderPedroHome(){
   var el=document.getElementById('pedro-conteudo');
   if(!el)return;
   el.innerHTML=htmlTelaPedro(montarRelatorioPedro());
+}
+
+// ── CAIXA DE ENTRADA: notificações do Nubank → app ──
+// O celular manda cada notificação para /api/notif, que a guarda em users/{uid}/inbox no Firebase.
+// O app só LÊ essa caixa e mostra os itens; nada vira lançamento até a Andressa confirmar.
+var _inbox=[];
+var _inboxUnsub=null;
+var _inboxTeste={estado:'',msg:''};
+
+function chaveLoja(l){return String(l||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+function tituloLoja(l){
+  l=String(l||'').trim();
+  if(l && l===l.toUpperCase()) l=l.toLowerCase().replace(/(^|\s)(\S)/g,function(_,a,b){return a+b.toUpperCase();});
+  return l;
+}
+
+// Lê o texto da notificação: valor, loja e se parece um gasto. Nunca lança erro.
+function parseNotifNubank(it){
+  var tit=String((it&&it.titulo)||''), txt=String((it&&it.texto)||'');
+  var all=(tit+' '+txt).replace(/\s+/g,' ').trim();
+  var out={ok:false,kind:'outro',valor:0,loja:'',texto:all};
+  var m=all.match(/R\$\s*(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?)/);
+  if(!m)return out;
+  var v=parseFloat(m[1].replace(/\./g,'').replace(',','.'));
+  if(!isFinite(v)||v<=0)return out;
+  out.valor=Math.round(v*100)/100;
+  out.ok=true;
+  var low=all.toLowerCase();
+  var gasto=/(compra|pagamento|pagou|débito|debito|pix enviado|enviou|você fez um pix|voce fez um pix|transferência enviada|transferencia enviada|saque)/.test(low);
+  var entrada=/(você recebeu|voce recebeu|recebeu|recebido|estorno|reembolso|cashback|rendimento|rendeu|depósito|deposito)/.test(low);
+  var aviso=/(fatura|limite|vence|vencimento|boleto)/.test(low);
+  if(gasto&&!(entrada&&!/compra|pagamento|débito|debito/.test(low)))out.kind='gasto';
+  else if(entrada)out.kind='entrada';
+  else if(aviso)out.kind='outro';
+  else out.kind='outro';
+  var resto=all.slice(m.index+m[0].length);
+  var lm=resto.match(/\b(?:em|para|pra|no|na)\s+(.+?)(?=\s+(?:no|na|com|às|as|via|aprovad|realizad|usando)\b|[.!?]|$)/i);
+  if(lm)out.loja=tituloLoja(lm[1].replace(/[.,;:!?]+$/,'').trim());
+  return out;
+}
+
+function notifData(it){
+  var d=null;
+  if(it&&it.ts){d=new Date(String(it.ts));}
+  if(!d||isNaN(d.getTime()))d=new Date((it&&it._visto)||Date.now());
+  return d;
+}
+function semDoDia(dia){return 'Sem. '+Math.min(5,Math.max(1,Math.ceil(dia/7)));}
+
+// Sugere categoria/subcategoria pelo que ela já escolheu para a mesma loja
+function sugestaoNotif(loja,memoria){
+  var k=chaveLoja(loja);if(!k)return null;
+  var mm=memoria||{};
+  if(mm[k])return mm[k];
+  for(var x in mm){if(x.length>=4&&k.length>=4&&(k.indexOf(x)>=0||x.indexOf(k)>=0))return mm[x];}
+  return null;
+}
+
+// Transforma um item da caixa num lançamento semanal. Pura: não grava nada.
+//  → null = já foi lançado antes (não duplica) · undefined = faltam dados · objeto = lançamento pronto
+function montarLancDeNotif(it,esc,lancs){
+  lancs=lancs||[];
+  if(lancs.some(function(l){return l.nid===it.id;}))return null;
+  var p=parseNotifNubank(it);
+  var valor=(esc&&esc.valor>0)?esc.valor:p.valor;
+  if(!(valor>0)||!esc||!esc.cat)return undefined;
+  var d=esc.data||notifData(it);
+  return {id:nxId(lancs),desc:(esc.desc||p.loja||esc.cat),cat:esc.cat,sub:esc.sub||'',
+    sem:esc.sem||semDoDia(d.getDate()),val:valor,expr:valor.toFixed(2).replace('.',','),
+    mes:mKey(d.getMonth()+1,d.getFullYear()),anexo:null,nid:it.id,origem:'nubank'};
+}
+
+function iniciarInbox(){
+  if(typeof fbUser==='undefined'||!fbUser||!fbDb||_inboxUnsub)return;
+  _inboxUnsub=fbDb.collection('users').doc(fbUser.uid).collection('inbox').onSnapshot(function(snap){
+    var antes={};_inbox.forEach(function(x){antes[x.id]=x._visto;});
+    var agora=Date.now(),lista=[];
+    snap.forEach(function(d){
+      var x=d.data()||{};x.id=d.id;x._visto=antes[d.id]||agora;
+      if(x.teste===true){ // item de teste: confirma que o caminho funciona e some
+        _inboxTeste={estado:'ok',msg:'Funcionando ✓ A notificação de teste chegou ao app.'};
+        d.ref.delete().catch(function(){});
+        return;
+      }
+      lista.push(x);
+    });
+    lista.sort(function(a,b){return notifData(a)-notifData(b);});
+    _inbox=lista;
+    renderInboxBanner();renderInboxSheet();renderNotifConfig();
+  },function(e){console.warn('Caixa de entrada indisponível:',e&&e.message);});
+}
+function pararInbox(){if(_inboxUnsub){_inboxUnsub();_inboxUnsub=null;}_inbox=[];renderInboxBanner();}
+
+function inboxPendentes(){return _inbox.filter(function(x){return !(S.lancamentos||[]).some(function(l){return l.nid===x.id;});});}
+
+function renderInboxBanner(){
+  var n=inboxPendentes().length;
+  document.querySelectorAll('.inbox-banner').forEach(function(el){
+    if(!n){el.style.display='none';el.innerHTML='';return;}
+    el.style.display='flex';
+    el.innerHTML='<span style="font-size:18px">🔔</span><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700">'+n+(n===1?' débito do Nubank':' débitos do Nubank')+'</div><div style="font-size:12px;opacity:.75">Toque para escolher a categoria</div></div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>';
+  });
+}
+function abrirInbox(){renderInboxSheet();openSheet('sh-inbox');}
+
+function inboxSubOpts(cat,sel){
+  var subs=(S.cats.semana&&S.cats.semana[cat])||[];
+  return '<option value="">Sem subcategoria</option>'+subs.map(function(s){return '<option value="'+escAttr(s)+'"'+(s===sel?' selected':'')+'>'+escHtml(s)+'</option>';}).join('');
+}
+function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function escAttr(s){return escHtml(s);}
+
+function htmlInboxItem(it){
+  var p=parseNotifNubank(it),d=notifData(it);
+  var sug=sugestaoNotif(p.loja,S.notifMemoria)||{};
+  var cats=Object.keys(S.cats.semana||{});
+  var sem=semDoDia(d.getDate());
+  var tag=p.kind==='entrada'?'<span style="font-size:10px;font-weight:700;color:#166534;background:#DCFCE7;border-radius:99px;padding:2px 8px">parece uma entrada</span>'
+    :(p.kind==='outro'?'<span style="font-size:10px;font-weight:700;color:#92400E;background:#FEF3C7;border-radius:99px;padding:2px 8px">não parece um gasto</span>':'');
+  var dup=_inbox.some(function(o){return o.id!==it.id&&o.texto===it.texto&&o.titulo===it.titulo&&notifData(o)<notifData(it)&&(notifData(it)-notifData(o))<60000;});
+  var sty='width:100%;padding:10px 12px;border-radius:var(--r-sm);border:1.5px solid var(--bg3);background:var(--bg2);font-family:Outfit,sans-serif;font-size:14px;color:var(--ink)';
+  var id=escAttr(it.id);
+  return '<div class="card" style="margin:0 0 12px;padding:14px 16px" data-nid="'+id+'">'+
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div style="font-size:15px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis">'+escHtml(p.loja||'Débito')+'</div>'+
+    '<div style="font-size:17px;font-weight:800">'+(p.ok?fmt(p.valor):'—')+'</div></div>'+
+    '<div style="font-size:11px;color:var(--ink3);margin:2px 0 8px">'+d.toLocaleDateString('pt-BR')+' · '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+(dup?' · <b style="color:#B45309">possível duplicado</b>':'')+'</div>'+
+    '<div style="font-size:11px;color:var(--ink3);margin-bottom:8px;word-break:break-word">“'+escHtml(p.texto)+'”</div>'+(tag?'<div style="margin-bottom:8px">'+tag+'</div>':'')+
+    (p.ok?'':'<input id="nv-'+id+'" class="finput" inputmode="decimal" placeholder="Valor (ex.: 25,90)" style="'+sty+';margin-bottom:8px">')+
+    '<select id="nc-'+id+'" onchange="inboxTrocaCat(\''+id+'\')" style="'+sty+';margin-bottom:8px"><option value="">Categoria…</option>'+cats.map(function(c){return '<option value="'+escAttr(c)+'"'+(c===sug.cat?' selected':'')+'>'+escHtml(c)+'</option>';}).join('')+'</select>'+
+    '<select id="ns-'+id+'" style="'+sty+';margin-bottom:8px">'+inboxSubOpts(sug.cat,sug.sub)+'</select>'+
+    '<select id="nw-'+id+'" style="'+sty+';margin-bottom:10px">'+[1,2,3,4,5].map(function(n){return '<option value="Sem. '+n+'"'+(('Sem. '+n)===sem?' selected':'')+'>Sem. '+n+'</option>';}).join('')+'</select>'+
+    '<div style="display:flex;gap:8px"><button onclick="inboxLancar(\''+id+'\')" style="flex:1;padding:11px;border-radius:var(--r-sm);border:none;background:var(--ink);color:#fff;font-family:Outfit,sans-serif;font-size:14px;font-weight:600;cursor:pointer">Lançar</button>'+
+    '<button onclick="inboxIgnorar(\''+id+'\')" style="padding:11px 16px;border-radius:var(--r-sm);border:1.5px solid var(--bg3);background:none;color:var(--ink2);font-family:Outfit,sans-serif;font-size:14px;font-weight:600;cursor:pointer">Ignorar</button></div></div>';
+}
+function renderInboxSheet(){
+  var el=document.getElementById('inbox-lista');if(!el)return;
+  var itens=inboxPendentes();
+  var foco=document.activeElement&&document.activeElement.id;
+  if(el.dataset.sig===itens.map(function(x){return x.id;}).join(',')&&el.children.length)return; // não recria enquanto ela escolhe
+  el.dataset.sig=itens.map(function(x){return x.id;}).join(',');
+  el.innerHTML=itens.length?itens.map(htmlInboxItem).join(''):'<div class="empty"><div class="empty-t">Nenhum débito esperando</div></div>';
+}
+function inboxTrocaCat(id){
+  var c=document.getElementById('nc-'+id),s=document.getElementById('ns-'+id);
+  if(c&&s)s.innerHTML=inboxSubOpts(c.value,'');
+}
+function inboxLancar(id){
+  var it=_inbox.find(function(x){return x.id===id;});if(!it)return;
+  var p=parseNotifNubank(it);
+  var g=function(pre){var e=document.getElementById(pre+id);return e?e.value:'';};
+  var valor=p.ok?p.valor:parseFloat(String(g('nv-')).replace(/\./g,'').replace(',','.'));
+  var esc={valor:valor,cat:g('nc-'),sub:g('ns-'),sem:g('nw-'),desc:p.loja};
+  var l=montarLancDeNotif(it,esc,S.lancamentos);
+  if(l===null){showToast('Esse débito já foi lançado');inboxRemover(id);return;}
+  if(l===undefined){showToast(valor>0?'Escolha a categoria':'Informe o valor');return;}
+  S.lancamentos.push(l);
+  if(p.loja){if(!S.notifMemoria)S.notifMemoria={};S.notifMemoria[chaveLoja(p.loja)]={cat:l.cat,sub:l.sub};}
+  save();inboxRemover(id);renderAll();
+  showToast('Lançado em '+l.cat+' ✓');
+}
+function inboxIgnorar(id){inboxRemover(id);}
+function inboxRemover(id){
+  _inbox=_inbox.filter(function(x){return x.id!==id;});
+  if(fbUser&&fbDb)fbDb.collection('users').doc(fbUser.uid).collection('inbox').doc(id).delete().catch(function(){});
+  renderInboxBanner();renderInboxSheet();
+  if(!inboxPendentes().length)closeSheet('sh-inbox');
+}
+
+// ── Conexão: chave, regra do Firebase e configuração do celular ──
+function gerarTokenNotif(){
+  var a=new Uint8Array(20);
+  (window.crypto||window.msCrypto).getRandomValues(a);
+  return Array.prototype.map.call(a,function(b){return b.toString(16).padStart(2,'0');}).join('');
+}
+function notifToken(){if(!S.notifToken){S.notifToken=gerarTokenNotif();save();}return S.notifToken;}
+function regraFirebaseNotif(tok){
+  return "    match /users/{uid}/inbox/{itemId} {\n"+
+    "      allow create: if request.resource.data.token == '"+tok+"'\n"+
+    "        && request.resource.data.keys().hasOnly(['titulo','texto','token','origem','ts','teste'])\n"+
+    "        && request.resource.data.texto is string && request.resource.data.texto.size() < 600;\n"+
+    "      allow read, update, delete: if request.auth != null && request.auth.uid == uid;\n"+
+    "    }";
+}
+function urlNotif(){
+  if(typeof fbUser==='undefined'||!fbUser)return '';
+  return location.origin+'/api/notif?uid='+fbUser.uid+'&t='+notifToken();
+}
+function copiarNotif(id){
+  var el=document.getElementById(id);if(!el)return;
+  var t=el.textContent;
+  var ok=function(){showToast('Copiado ✓');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){showToast('Não consegui copiar — selecione e copie manualmente');});}
+  else{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok();}catch(e){showToast('Selecione e copie manualmente');}}
+}
+function renderNotifConfig(){
+  var u=document.getElementById('notif-url'),r=document.getElementById('notif-regra'),st=document.getElementById('notif-teste-status');
+  if(u&&typeof fbUser!=='undefined'&&fbUser){u.textContent=urlNotif();}
+  if(r&&typeof fbUser!=='undefined'&&fbUser){r.textContent=regraFirebaseNotif(notifToken());}
+  if(st){st.textContent=_inboxTeste.msg||'';st.style.color=_inboxTeste.estado==='ok'?'#166534':(_inboxTeste.estado==='erro'?'#B91C1C':'var(--ink3)');}
+}
+function abrirConfigNotif(){goSub('sub-config-notif');renderNotifConfig();}
+function testarConexaoNotif(){
+  var url=urlNotif();
+  if(!url){_inboxTeste={estado:'erro',msg:'Entre na sua conta primeiro.'};renderNotifConfig();return;}
+  if(!/^https?:/.test(location.protocol)){_inboxTeste={estado:'erro',msg:'Abra o app pelo endereço do site (catchup-mocha.vercel.app) para testar.'};renderNotifConfig();return;}
+  _inboxTeste={estado:'envio',msg:'Enviando notificação de teste…'};renderNotifConfig();
+  fetch(url+'&teste=1',{method:'POST',headers:{'Content-Type':'text/plain'},body:'Nubank\nTeste: compra de R$ 1,23 em TESTE CATCHUP'})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {r:r,j:j};});})
+  .then(function(x){
+    if(!x.r.ok||!x.j.ok){
+      var d=(x.j&&(x.j.erro||x.j.detalhe))||('erro '+x.r.status);
+      _inboxTeste={estado:'erro',msg:'Falhou: '+d+(x.r.status===404?' (o endereço /api/notif ainda não está no ar — aguarde a publicação)':'')};
+      renderNotifConfig();return;
+    }
+    _inboxTeste={estado:'envio',msg:'Enviado. Esperando chegar no app…'};renderNotifConfig();
+    setTimeout(function(){if(_inboxTeste.estado==='envio'){_inboxTeste={estado:'erro',msg:'O envio funcionou, mas o item não apareceu aqui. Confira se a regra do Firebase (passo 1) foi publicada e se o app está logado.'};renderNotifConfig();}},9000);
+  })
+  .catch(function(e){_inboxTeste={estado:'erro',msg:'Sem conexão com o servidor: '+(e&&e.message||e)};renderNotifConfig();});
 }
 
 // ── LANÇAMENTO ──
